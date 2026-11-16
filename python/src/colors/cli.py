@@ -9,7 +9,7 @@ def cli_legend():
     Render a color legend graphic
     """
     # maybe print the version
-    if _check_version():
+    if _check_version() or _check_list():
         return
 
     # parse the command line parameters
@@ -17,6 +17,8 @@ def cli_legend():
         description='Color legend graphic generator',
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
+    parser.add_argument('-L', '--list', help='Show list of color palette names and exit', required=False, action='store_true')
+    parser.add_argument('-v', '--version', help='Show the version number and exit', required=False, action='store_true')
     parser.add_argument('-p', '--palette', help='Name of the palette', type=str, required=True)
     parser.add_argument('-n', '--num-colors', help='Number of colors to return from the palette', type=int, required=False, default=4)
     parser.add_argument('-o', '--out', help='Output file name', type=str, required=True)
@@ -59,7 +61,7 @@ def cli_hex_list_from_palette():
     Get a comma-separated list of hex values from a palette
     """
     # maybe print the version
-    if _check_version():
+    if _check_version() or _check_list():
         return
 
     # parse the command line parameters
@@ -67,6 +69,8 @@ def cli_hex_list_from_palette():
         description='Hex code palette generator',
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
+    parser.add_argument('-L', '--list', help='Show list of color palette names and exit', required=False, action='store_true')
+    parser.add_argument('-v', '--version', help='Show the version number and exit', required=False, action='store_true')
     parser.add_argument('-p', '--palette', help='Name of the palette', type=str, required=True)
     parser.add_argument('-n', '--num-colors', help='Number of colors to return from the palette', type=int, required=False, default=4)
     parser.add_argument('-f', '--format', help='Color value format', type=str, required=False, default='hex', choices=['hex', 'int', 'float'])
@@ -88,7 +92,7 @@ def cli_palette_swatches():
     Create swatch files for each color palette
     """
     # maybe print the version
-    if _check_version():
+    if _check_version() or _check_list():
         return
 
     # parse the command line parameters
@@ -96,6 +100,8 @@ def cli_palette_swatches():
         description='Swatch generator',
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
+    parser.add_argument('-L', '--list', help='Show list of color palette names and exit', required=False, action='store_true')
+    parser.add_argument('-v', '--version', help='Show the version number and exit', required=False, action='store_true')
     parser.add_argument('-f', '--file', help='Name of the output html file', type=str, required=False, default='./swatches.html')
     parser.add_argument('-n', '--num-colors', help='Number of discrete colors in the palette', type=int, required=False, default=512)
     parser.add_argument('-i', '--inverted', help='Show the inverted palette', action='store_true')
@@ -123,6 +129,18 @@ def cli_palette_swatches():
     # done
     print(f'Here you go...{args.file}')
 
+
+
+def _check_list() -> bool:
+    """
+    Print a list of palette names if -L or --list are in the parameters
+    :return: True if the -L or --list option is present
+    """
+    if '-L' in sys.argv or '--list' in sys.argv:
+        from colors import PALETTES
+        print('\n'.join(sorted(k for k in PALETTES.keys())))
+        return True
+    return False
 
 
 def _check_version() -> bool:

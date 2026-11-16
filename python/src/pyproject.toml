@@ -3,7 +3,7 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "colors"
+name = "ncarcolors"
 version = "2.0.0"
 description = "A lightweight library supporting palettes and color scales, with a matching typescript library (@ncar/colors)"
 authors = []
@@ -27,6 +27,10 @@ dependencies = [
     "pyyaml",
 ]
 
+[project.urls]
+homepage = "https://github.com/NCAR/colors"
+
+
 [project.optional-dependencies]
 # legend rendering needs Pillow, which brings native libraries a serverless deployment
 # does not want unless it is actually drawing images
@@ -34,7 +38,7 @@ legend = [
     "pillow>=11.1,<13",
 ]
 all = [
-    "colors[legend]",
+    "ncarcolors[legend]",
 ]
 
 [project.scripts]

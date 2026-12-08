@@ -14,6 +14,9 @@ jobs:
   publish:
     name: Build NPM package for publishing
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nodejs
     if: (github.event_name == 'release' && github.event.action == 'published') || github.event_name == 'workflow_dispatch'
 
     steps:
@@ -37,9 +40,6 @@ jobs:
 
       - name: Test
         run: npm run test
-
-      - name: Copy javascript readme
-        run: cp nodejs/README.md README.md # npm uses the root README for the package page
 
       - name: Publish to npm
         run: NODE_AUTH_TOKEN="" npm publish --access public --provenance

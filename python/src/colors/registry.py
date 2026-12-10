@@ -12,6 +12,9 @@ from . import convert
 # the resource holding the palette definitions
 RESOURCE: str = 'resources/palettes.yaml'
 
+# the resource mapping former palette names to their current names, so old references keep working
+ALIAS_RESOURCE: str = 'resources/aliases.yaml'
+
 # suffix a caller appends to a palette name to ask for the reversed palette
 INVERTED_SUFFIX: str = '-inv'
 
@@ -19,6 +22,9 @@ log = logging.getLogger('colors')
 
 # the palette definitions, loaded lazily by load_definitions
 _definitions: dict[str, list[str]] | None = None
+
+# former palette name (lower case) to current palette name, loaded lazily by load_aliases
+_aliases: dict[str, str] | None = None
 
 
 def load_definitions() -> dict[str, list[str]]:
@@ -44,6 +50,28 @@ def load_definitions() -> dict[str, list[str]]:
     return _definitions
 
 
+def load_aliases() -> dict[str, str]:
+    """
+    Load the map of former palette names to current names, caching the result
+    :return: A map of lower case former palette names to canonical palette names
+    """
+    global _aliases
+
+    if _aliases is not None:
+        return _aliases
+
+    try:
+        import yaml
+        loaded: dict[str, str] = yaml.safe_load(pkgutil.get_data('colors', ALIAS_RESOURCE)) or {}
+        _aliases = {old.lower(): new for old, new in loaded.items()}
+    except Exception as e:
+        log.error('colors.registry: Failed to load color palette aliases')
+        log.error(e)
+        _aliases = {}
+
+    return _aliases
+
+
 def is_loaded() -> bool:
     """
     Check whether the palette definitions have been read from disk yet
@@ -56,8 +84,9 @@ def reload() -> None:
     """
     Drop the cached palette definitions so the next lookup reads the resource again
     """
-    global _definitions
+    global _definitions, _aliases
     _definitions = None
+    _aliases = None
 
 
 def canonical(name: str) -> str | None:
@@ -82,6 +111,11 @@ def canonical(name: str) -> str | None:
     for key in definitions:
         if key.lower() == folded:
             return key
+
+    # finally accept a former name of a renamed palette
+    renamed: str | None = load_aliases().get(folded)
+    if renamed in definitions:
+        return renamed
     return None
 
 

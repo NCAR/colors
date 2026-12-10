@@ -1,5 +1,6 @@
 import { stringify } from 'yaml';
 import palettesData from './resources/palettes.json';
+import aliasData from './resources/aliases.json';
 
 export type ColorFormat = 'hex' | 'int' | 'float';
 
@@ -120,7 +121,12 @@ export class Palette {
 
     // check for an inverted palette
     const invert = name.endsWith('-inv');
-    const base = invert ? name.slice(0, -4) : name;
+    let base = invert ? name.slice(0, -4) : name;
+
+    // accept a former name of a renamed palette
+    const aliases: Record<string, string> = aliasData;
+    const renamed = aliases[base] ?? aliases[base.toLowerCase()];
+    if (renamed !== undefined && !Object.prototype.hasOwnProperty.call(Palette.PALETTES, base)) base = renamed;
 
     for (const candidate of [base, base.toLowerCase(), base.toUpperCase()]) {
       if (Object.prototype.hasOwnProperty.call(Palette.PALETTES, candidate)) {

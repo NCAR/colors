@@ -55,3 +55,27 @@ def test_palette_interpolate() -> None:
     assert palette_name in float_dict
     yaml_float_chksum = b64encode(sha256(yaml_float.encode()).digest()).decode()
     assert yaml_float_sha256 == yaml_float_chksum
+
+
+def test_renamed_palettes_keep_old_names() -> None:
+    """
+    Palettes renamed to the formal convention are still found by their former names
+    """
+    renames: dict[str, str] = {
+        't2_colorbar': 'T_surface_1000',
+        't2_lowmid': 'T_925_850_700',
+        't2_colorbar_lt700': 'T_500_300_250_100',
+        'td2_colorbar': 'TD_surface',
+        'rh_sfc': 'RH_surface_1000',
+        'rh_aloft': 'RH_925_850_700_500_300_250_100',
+        'vert_vel': 'Vert_Vel_all',
+        'cloud_cover': 'Cloud_cover_low_mid_high',
+        'ws_lt700': 'WS_surface_1000_925_850',
+        'ws_250': 'WS_300_250_100',
+        'cape': 'CAPE',
+        'precip_accum': 'Precip_accum',
+    }
+    for old, new in renames.items():
+        assert new in Palette.PALETTES
+        assert Palette(old).color_values == Palette(new).color_values
+        assert Palette(f'{old}-inv').color_values == Palette(f'{new}-inv').color_values

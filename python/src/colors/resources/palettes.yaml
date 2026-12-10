@@ -143,7 +143,7 @@ bugn:
   - '#00001e'
   - '#000000'
   - '#000000'
-cape:
+CAPE:
   - '#dcdcee'
   - '#dcdcee'
   - '#c8c8ed'
@@ -170,7 +170,7 @@ cape:
   - '#b2b2b2'
   - '#d2d2d2'
   - '#d2d2d2'
-cin:
+CIN:
   - '#000074'
   - '#000074'
   - '#1206a7'
@@ -242,7 +242,7 @@ coolwarm:
   - '#cea483'
   - '#c29972'
   - '#b58e60'
-cloud_cover:
+Cloud_cover_low_mid_high:
   - '#000000'
   - '#0c0c0c'
   - '#181818'
@@ -265,7 +265,7 @@ cloud_cover:
   - '#e7e7e7'
   - '#f3f3f3'
   - '#ffffff'
-composite_refl:
+Composite_refl:
   - '#516cd5'
   - '#316d2c'
   - '#45903a'
@@ -938,7 +938,7 @@ precip:
   - '#0d6c38'
   - '#1d4923'
   - '#132815'
-precip_accum:
+Precip_accum:
   - '#dbdbdb'
   - '#6e7f6b'
   - '#537f4a'
@@ -971,7 +971,7 @@ precip_accum:
   - '#a2a2a2'
   - '#bbbbbb'
   - '#d2d2d2'
-precip_water:
+Precip_water:
   - '#825e2c'
   - '#aa8655'
   - '#c3aa81'
@@ -1123,7 +1123,7 @@ reflectivity:
   - '#fb01f0'
   - '#9c54bd'
   - '#fafafa'
-rh_aloft:
+RH_925_850_700_500_300_250_100:
   - '#68140b'
   - '#6c120a'
   - '#621008'
@@ -1164,7 +1164,7 @@ rh_aloft:
   - '#f5f7f8'
   - '#ffffff'
   - '#ffffff'
-rh_sfc:
+RH_surface_1000:
   - '#ffffff'
   - '#824920'
   - '#95643a'
@@ -1352,7 +1352,7 @@ summer:
   - '#dcee66'
   - '#e6f366'
   - '#f0f866'
-t2_colorbar:
+T_surface_1000:
   - '#a0be9c'
   - '#a0be9c'
   - '#afc5ad'
@@ -1413,7 +1413,7 @@ t2_colorbar:
   - '#f19cf9'
   - '#f6ccfb'
   - '#ffffff'
-t2_colorbar_lt700:
+T_500_300_250_100:
   - '#ffffff'
   - '#e0eade'
   - '#c0d5bd'
@@ -1438,7 +1438,7 @@ t2_colorbar_lt700:
   - '#2961d8'
   - '#4faeea'
   - '#75fbfd'
-t2_lowmid:
+T_925_850_700:
   - '#a4c0a5'
   - '#a6c1a7'
   - '#bdcbbe'
@@ -1477,7 +1477,7 @@ t2_lowmid:
   - '#de60f2'
   - '#f3b0fa'
   - '#ffffff'
-td2_colorbar:
+TD_surface:
   - '#7d624a'
   - '#806349'
   - '#806348'
@@ -1628,7 +1628,7 @@ unknown:
   - '#c241a5'
   - '#dd61c6'
   - '#f781e6'
-vert_vel:
+Vert_Vel_all:
   - '#3c3c3c'
   - '#525252'
   - '#636363'
@@ -1705,7 +1705,7 @@ wistia:
   - '#ef9d00'
   - '#ee9700'
   - '#ed9100'
-ws_250:
+WS_300_250_100:
   - '#aaaaaa'
   - '#296218'
   - '#398123'
@@ -1744,7 +1744,7 @@ ws_250:
   - '#d6d6d6'
   - '#ebebeb'
   - '#b1b1b1'
-ws_500:
+WS_500:
   - '#d3d3d3'
   - '#296218'
   - '#43962a'
@@ -1775,7 +1775,7 @@ ws_500:
   - '#818181'
   - '#c1c1c1'
   - '#d9d9d9'
-ws_700:
+WS_700:
   - '#d2d2d2'
   - '#296218'
   - '#43962a'
@@ -1806,7 +1806,7 @@ ws_700:
   - '#c0c0c0'
   - '#dfdfdf'
   - '#d9d9d9'
-ws_lt700:
+WS_surface_1000_925_850:
   - '#dadada'
   - '#296218'
   - '#43962a'

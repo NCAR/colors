@@ -51,5 +51,5 @@ where = ["."]
 include = ["colors*"]
 
 [tool.setuptools.package-data]
-"colors.resources" = ["palettes.yaml"]
+"colors.resources" = ["palettes.yaml", "aliases.yaml"]
 "colors.resources.fonts" = ["*.ttf"]
